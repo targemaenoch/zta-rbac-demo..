@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero Trust Security Portal - Tansian University</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+    overflow:hidden;
+    padding:20px;
+}
+
+body::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.05);
+    top:-150px;
+    right:-100px;
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    background:rgba(59,130,246,0.15);
+    bottom:-150px;
+    left:-100px;
+}
+
+.container{
+    width:100%;
+    max-width:600px;
+    padding:35px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+    color:white;
+    z-index:10;
+    animation:fadeIn .5s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hidden{
+    display:none;
+}
+
+.logo{
+    font-size:60px;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+h1,h2,h3{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#cbd5e1;
+    margin-bottom:20px;
+}
+
+.badge{
+    background:#16a34a;
+    color:white;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:20px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.success{
+    background:#16a34a;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+input,
+select{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    margin-bottom:15px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:15px;
+}
+
+input::placeholder{
+    color:#e2e8f0;
+}
+
+select option{
+    color:black;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+    margin-top:10px;
+    background:#2563eb;
+    color:white;
+}
+
+button:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+.secondary-btn{
+    background:#64748b;
+}
+
+.secondary-btn:hover{
+    background:#475569;
+}
+
+.cards{
+    display:grid;
+    gap:12px;
+    margin:20px 0;
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+    padding:15px;
+    border-radius:12px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    background:rgba(255,255,255,0.2);
+    transform:translateY(-3px);
+}
+
+.card h4{
+    margin-bottom:6px;
+}
+
+.card p{
+    color:#e2e8f0;
+    font-size:14px;
+}
+
+.footer{
+    margin-top:15px;
+    text-align:center;
+    color:#cbd5e1;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="container" id="loginPage">
+
+    <div class="logo">🛡️</div>
+
+    <h1>Zero Trust Portal</h1>
+
+    <p class="subtitle">
+        Tansian University Secure Access System
+    </p>
+
+    <div class="badge">
+        MFA Enabled • Continuous Verification
+    </div>
+
+    <input
+        type="text"
+        id="username"
+        placeholder="Username"
+        required>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        required>
+
+    <div id="mfaSection" class="hidden">
+        <input
+            type="text"
+            id="mfaCode"
+            placeholder="Enter MFA Code"
+            maxlength="6">
+    </div>
+
+    <button onclick="handleLogin()">
+        Secure Login
+    </button>
+
+    <div class="footer">
+        Zero Trust Architecture Demonstration
+    </div>
+
+</div>
+
+<!-- MAIN MENU -->
+<div class="container hidden" id="mainMenu">
+
+    <div class="logo">🏛️</div>
+
+    <h1>Security Control Center</h1>
+
+    <p class="success">
+        ✓ MFA Verified • Access Approved
+    </p>
+
+    <div class="cards">
+
+        <div class="card" onclick="showStudentDashboard()">
+            <h4>🎓 Student Portal</h4>
+            <p>Access learning resources and academic services.</p>
+        </div>
+
+        <div class="card" onclick="showFacultyDashboard()">
+            <h4>👨‍🏫 Faculty Portal</h4>
+            <p>Manage records, grades and announcements.</p>
+        </div>
+
+    </div>
+
+    <button onclick="logout()" class="secondary-btn">
+        Logout
+    </button>
+
+</div>
+
+<!-- STUDENT PORTAL -->
+<div class="container hidden" id="studentDashboard">
+
+    <div class="logo">🎓</div>
+
+    <h1>Student Portal</h1>
+
+    <p class="success">
+        ✓ Limited Access Granted
+    </p>
+
+    <div class="cards">
+
+        <div class="card" onclick="showResourceForm()">
+            <h4>📚 Course Materials</h4>
+            <p>Access lecture notes and study materials.</p>
+        </div>
+
+        <div class="card">
+            <h4>📝 Assignment Submission</h4>
+            <p>Submit and track coursework.</p>
+        </div>
+
+        <div class="card">
+            <h4>📅 Academic Calendar</h4>
+            <p>View schedules and deadlines.</p>
+        </div>
+
+    </div>
+
+    <button onclick="backToMain()">
+        Back to Main Menu
+    </button>
+
+    <button onclick="logout()" class="secondary-btn">
+        Logout
+    </button>
+
+</div>
+
+<!-- FACULTY PORTAL -->
+<div class="container hidden" id="facultyDashboard">
+
+    <div class="logo">👨‍🏫</div>
+
+    <h1>Faculty Portal</h1>
+
+    <p class="success">
+        ✓ Administrative Access Granted
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h4>📊 Student Records</h4>
+            <p>Manage student information.</p>
+        </div>
+
+        <div class="card">
+            <h4>📝 Grade Management</h4>
+            <p>Upload and maintain academic grades.</p>
+        </div>
+
+        <div class="card">
+            <h4>📢 Announcements</h4>
+            <p>Publish notices and updates.</p>
+        </div>
+
+        <div class="card" onclick="showResourceForm()">
+            <h4>🔧 System Administration</h4>
+            <p>Request access to protected services.</p>
+        </div>
+
+    </div>
+
+    <button onclick="backToMain()">
+        Back to Main Menu
+    </button>
+
+    <button onclick="logout()" class="secondary-btn">
+        Logout
+    </button>
+
+</div>
+
+<!-- RESOURCE ACCESS -->
+<div class="container hidden" id="resourceForm">
+
+    <div class="logo">🔐</div>
+
+    <h1>Protected Resource Access</h1>
+
+    <p class="subtitle">
+        Select a protected resource to request access
+    </p>
+
+    <select id="resourceSelect">
+        <option value="">-- Select Resource --</option>
+        <option value="Course Materials">Course Materials</option>
+        <option value="Student Grades">Student Grades</option>
+        <option value="Academic Reports">Academic Reports</option>
+    </select>
+
+    <button onclick="accessResource()">
+        Request Access
+    </button>
+
+    <button onclick="backToMain()" class="secondary-btn">
+        Cancel
+    </button>
+
+</div>
+
+<script>
+function handleLogin() {
+
+    const username = document.getElementById('username').value.toLowerCase();
+    const password = document.getElementById('password').value;
+    const mfaSection = document.getElementById('mfaSection');
+    const mfaCode = document.getElementById('mfaCode');
+
+    if (!username || !password) {
+        alert("Please enter username and password");
+        return;
+    }
+
+    if (mfaSection.classList.contains('hidden')) {
+        mfaSection.classList.remove('hidden');
+        return;
+    }
+
+    if (!mfaCode.value || mfaCode.value !== '123456') {
+        alert("Invalid MFA Code! Access Denied.");
+        return;
+    }
+
+    document.getElementById('loginPage').classList.add('hidden');
+    document.getElementById('mainMenu').classList.remove('hidden');
+}
+
+function showStudentDashboard() {
+    hideAll();
+    document.getElementById('studentDashboard').classList.remove('hidden');
+}
+
+function showFacultyDashboard() {
+    hideAll();
+    document.getElementById('facultyDashboard').classList.remove('hidden');
+}
+
+function showResourceForm() {
+    hideAll();
+    document.getElementById('resourceForm').classList.remove('hidden');
+}
+
+function accessResource() {
+    const resource = document.getElementById('resourceSelect').value;
+
+    if (resource) {
+        alert("✅ Access Granted to: " + resource + "\n\n(ZTA Policy Approved)");
+    } else {
+        alert("Please select a resource");
+    }
+}
+
+function backToMain() {
+    hideAll();
+    document.getElementById('mainMenu').classList.remove('hidden');
+}
+
+function logout() {
+    location.reload();
+}
+
+function hideAll() {
+    document.querySelectorAll('.container').forEach(el => {
+        el.classList.add('hidden');
+    });
+}
+</script>
+
+</body>
+</html>
